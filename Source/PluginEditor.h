@@ -74,7 +74,7 @@ private:
     IE::AddressBar address;
     ExplorerBar explorer;
     KnobPanel knobs;
-    SidePanel side;
+    ReverbSidePanel side;
     std::unique_ptr<TailVisualizer> visualizer;
     IE::StatusBar status;
     NotFoundPage notFound;

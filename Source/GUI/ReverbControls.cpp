@@ -114,7 +114,7 @@ void KnobPanel::resized()
 }
 
 //==============================================================================
-SidePanel::SidePanel()
+ReverbSidePanel::ReverbSidePanel()
 {
     for (auto* c : { &algorithm, &quality, &context }) addAndMakeVisible (c);
     for (auto* t : { &modulation, &shimmer, &infinite, &reverse }) {
@@ -132,7 +132,7 @@ SidePanel::SidePanel()
     quality.setTooltip ("Low: linear interpolation, fewer diffusers. High: cubic interpolation, full density");
 }
 
-void SidePanel::paint (juce::Graphics& g)
+void ReverbSidePanel::paint (juce::Graphics& g)
 {
     g.setGradientFill (juce::ColourGradient (juce::Colour (0xff3555b4), 0.0f, 0.0f, juce::Colour (0xff22398c), 0.0f, static_cast<float> (getHeight()), false));
     g.fillAll();
@@ -144,7 +144,7 @@ void SidePanel::paint (juce::Graphics& g)
         g.drawText (contextLabel, 19, 344, 200, 30, juce::Justification::centredLeft);
 }
 
-void SidePanel::resized()
+void ReverbSidePanel::resized()
 {
     // Local coordinates: origin = design (1293, 386).
     help.setBounds (187, 10, 32, 32);

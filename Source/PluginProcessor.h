@@ -75,7 +75,7 @@ private:
     irx::ChainSettings readSettings() const;
     void process (juce::AudioBuffer<float>&, bool hostBypass);
     void audioProcessorParameterChanged (juce::AudioProcessor*, int, float) override {}
-    void audioProcessorChanged (juce::AudioProcessor*, const ChangeDetails&) override {}
+    void audioProcessorChanged (juce::AudioProcessor*, const juce::AudioProcessorListener::ChangeDetails&) override {}
     void audioProcessorParameterChangeGestureEnd (juce::AudioProcessor*, int parameterIndex) override;
     void loadGlobalSettings();
 

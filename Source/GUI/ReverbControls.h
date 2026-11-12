@@ -38,10 +38,10 @@ public:
 };
 
 // Right-hand dark blue panel: Algorithm, Quality, check boxes, context control.
-class SidePanel final : public juce::Component
+class ReverbSidePanel final : public juce::Component
 {
 public:
-    SidePanel();
+    ReverbSidePanel();
     void paint (juce::Graphics&) override;
     void resized() override;
 
