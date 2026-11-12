@@ -1,0 +1,140 @@
+#include "FactoryPresets.h"
+
+namespace IRXPresets
+{
+const char* const* categories()
+{
+    static const char* const list[] { "Rooms", "Halls", "Plates", "Vintage", "Vocals", "Drums", "Ambient", "Shimmer",
+                                      "Infinite", "Experimental", nullptr };
+    return list;
+}
+
+const std::vector<Factory>& factory()
+{
+    static const std::vector<Factory> presets {
+        // ---- Rooms
+        { .name = "Small Bedroom", .category = "Rooms", .tags = "small dry natural xp computer", .algorithm = Room,
+          .decay = 0.45f, .predelay = 2.0f, .size = 35.0f, .diffusion = 70.0f, .damping = 5500.0f, .width = 80.0f, .mix = 22.0f, .moddepth = 5.0f },
+        { .name = "Studio Room", .category = "Rooms", .tags = "natural live room tracking", .algorithm = Room,
+          .decay = 0.75f, .predelay = 6.0f, .size = 70.0f, .diffusion = 80.0f, .damping = 8000.0f, .width = 110.0f, .mix = 25.0f, .moddepth = 8.0f },
+        { .name = "Wooden Live Room", .category = "Rooms", .tags = "warm wood drums", .algorithm = Room,
+          .decay = 1.1f, .predelay = 8.0f, .size = 95.0f, .diffusion = 65.0f, .damping = 4200.0f, .width = 120.0f, .mix = 28.0f, .early = 2.0f },
+        { .name = "Tiled Bathroom", .category = "Rooms", .tags = "bright small reflective", .algorithm = Room,
+          .decay = 1.3f, .predelay = 1.0f, .size = 30.0f, .diffusion = 55.0f, .damping = 14000.0f, .width = 90.0f, .mix = 30.0f, .early = 3.0f },
+        { .name = "Office Cubicle", .category = "Rooms", .tags = "dead short dry", .algorithm = Room,
+          .decay = 0.3f, .predelay = 0.0f, .size = 20.0f, .diffusion = 90.0f, .damping = 3000.0f, .width = 70.0f, .mix = 18.0f },
+        // ---- Halls
+        { .name = "Concert Hall", .category = "Halls", .tags = "classical orchestra natural", .algorithm = Hall,
+          .decay = 2.6f, .predelay = 24.0f, .size = 110.0f, .diffusion = 85.0f, .damping = 6500.0f, .width = 120.0f, .mix = 30.0f },
+        { .name = "Dream Hall", .category = "Halls", .tags = "lush big modulated", .algorithm = Hall,
+          .decay = 4.5f, .predelay = 30.0f, .size = 100.0f, .diffusion = 85.0f, .damping = 6000.0f, .width = 120.0f, .mix = 50.0f, .modrate = 0.5f, .moddepth = 55.0f },
+        { .name = "Cathedral", .category = "Halls", .tags = "huge stone church long", .algorithm = Hall,
+          .decay = 7.5f, .predelay = 45.0f, .size = 175.0f, .diffusion = 92.0f, .damping = 4500.0f, .width = 140.0f, .mix = 40.0f, .lowcut = 80.0f, .early = -3.0f },
+        { .name = "Huge Space", .category = "Halls", .tags = "huge wide cinematic", .algorithm = Hall,
+          .decay = 9.0f, .predelay = 60.0f, .size = 200.0f, .diffusion = 95.0f, .damping = 5000.0f, .width = 160.0f, .mix = 45.0f, .moddepth = 45.0f },
+        { .name = "Dark Chamber Hall", .category = "Halls", .tags = "dark warm smooth", .algorithm = Hall,
+          .decay = 3.2f, .predelay = 18.0f, .size = 90.0f, .diffusion = 80.0f, .damping = 2600.0f, .width = 110.0f, .mix = 35.0f, .highcut = 9000.0f },
+        { .name = "Shimmer Hall", .category = "Halls", .tags = "hall octave bright", .algorithm = Hall,
+          .decay = 5.0f, .predelay = 35.0f, .size = 130.0f, .diffusion = 88.0f, .damping = 8000.0f, .width = 130.0f, .mix = 40.0f,
+          .feedback = 20.0f, .shimmer = 35.0f, .pitch = 12.0f, .shimmeron = true },
+        // ---- Plates
+        { .name = "Vocal Plate", .category = "Plates", .tags = "vocal bright smooth classic", .algorithm = Plate,
+          .decay = 1.8f, .predelay = 25.0f, .size = 90.0f, .diffusion = 85.0f, .damping = 11000.0f, .width = 110.0f, .mix = 25.0f, .lowcut = 150.0f },
+        { .name = "Bright Plate", .category = "Plates", .tags = "bright shiny metallic", .algorithm = Plate,
+          .decay = 2.4f, .predelay = 10.0f, .size = 100.0f, .diffusion = 90.0f, .damping = 16000.0f, .width = 120.0f, .mix = 28.0f },
+        { .name = "Snare Plate", .category = "Plates", .tags = "snare drums short", .algorithm = Plate,
+          .decay = 1.1f, .predelay = 5.0f, .size = 70.0f, .diffusion = 95.0f, .damping = 9000.0f, .width = 120.0f, .mix = 30.0f, .lowcut = 200.0f },
+        { .name = "Long Steel Plate", .category = "Plates", .tags = "long metal pad", .algorithm = Plate,
+          .decay = 5.5f, .predelay = 20.0f, .size = 150.0f, .diffusion = 80.0f, .damping = 7000.0f, .width = 130.0f, .mix = 35.0f, .moddepth = 50.0f },
+        // ---- Vintage
+        { .name = "1980s Digital Hall", .category = "Vintage", .tags = "80s digital rack lofi", .algorithm = Vintage,
+          .decay = 3.0f, .predelay = 20.0f, .size = 110.0f, .diffusion = 75.0f, .damping = 7000.0f, .width = 120.0f, .mix = 35.0f,
+          .vintagemode = 1, .grain = 35.0f },
+        { .name = "Warm Vintage", .category = "Vintage", .tags = "warm dark 70s", .algorithm = Vintage,
+          .decay = 2.2f, .predelay = 15.0f, .size = 90.0f, .diffusion = 60.0f, .damping = 4000.0f, .width = 100.0f, .mix = 30.0f,
+          .moddepth = 50.0f, .vintagemode = 0, .grain = 45.0f },
+        { .name = "1970s Wobble Room", .category = "Vintage", .tags = "70s wow lofi", .algorithm = Vintage,
+          .decay = 1.2f, .predelay = 8.0f, .size = 60.0f, .diffusion = 50.0f, .damping = 5000.0f, .width = 90.0f, .mix = 30.0f,
+          .modrate = 1.2f, .moddepth = 80.0f, .vintagemode = 0, .modshape = 2, .grain = 60.0f },
+        { .name = "1990s Rack Plate", .category = "Vintage", .tags = "90s rack plate", .algorithm = Vintage,
+          .decay = 2.0f, .predelay = 12.0f, .size = 80.0f, .diffusion = 90.0f, .damping = 10000.0f, .width = 120.0f, .mix = 28.0f,
+          .vintagemode = 2, .grain = 15.0f },
+        { .name = "Modern Clean Digital", .category = "Vintage", .tags = "modern clean", .algorithm = Vintage,
+          .decay = 2.8f, .predelay = 20.0f, .size = 100.0f, .diffusion = 85.0f, .damping = 12000.0f, .width = 120.0f, .mix = 30.0f,
+          .vintagemode = 3, .grain = 0.0f },
+        // ---- Vocals
+        { .name = "Pop Vocal Hall", .category = "Vocals", .tags = "vocal pop hall", .algorithm = Hall,
+          .decay = 2.2f, .predelay = 40.0f, .size = 90.0f, .diffusion = 85.0f, .damping = 8000.0f, .width = 120.0f, .mix = 22.0f, .lowcut = 180.0f },
+        { .name = "Ballad Vocal", .category = "Vocals", .tags = "vocal long soft", .algorithm = Plate,
+          .decay = 3.5f, .predelay = 60.0f, .size = 120.0f, .diffusion = 80.0f, .damping = 9000.0f, .width = 130.0f, .mix = 28.0f, .lowcut = 200.0f },
+        { .name = "Rap Vocal Room", .category = "Vocals", .tags = "vocal rap short room", .algorithm = Room,
+          .decay = 0.6f, .predelay = 10.0f, .size = 50.0f, .diffusion = 80.0f, .damping = 7000.0f, .width = 100.0f, .mix = 15.0f, .lowcut = 250.0f },
+        { .name = "Telephone Echo Vocal", .category = "Vocals", .tags = "vocal echo filtered lofi", .algorithm = Ambient,
+          .decay = 2.0f, .predelay = 0.0f, .size = 70.0f, .diffusion = 40.0f, .damping = 4000.0f, .width = 140.0f, .mix = 25.0f,
+          .lowcut = 400.0f, .highcut = 3500.0f, .feedback = 35.0f, .stereomod = 20.0f },
+        // ---- Drums
+        { .name = "Drum Room", .category = "Drums", .tags = "drums room punchy", .algorithm = Room,
+          .decay = 0.9f, .predelay = 4.0f, .size = 80.0f, .diffusion = 75.0f, .damping = 9000.0f, .width = 130.0f, .mix = 25.0f, .early = 3.0f },
+        { .name = "Gated 80s Snare", .category = "Drums", .tags = "drums snare 80s short", .algorithm = Vintage,
+          .decay = 0.5f, .predelay = 0.0f, .size = 70.0f, .diffusion = 95.0f, .damping = 8000.0f, .width = 140.0f, .mix = 35.0f,
+          .vintagemode = 1, .grain = 20.0f },
+        { .name = "Kick Ambience", .category = "Drums", .tags = "kick 808 short low", .algorithm = Room,
+          .decay = 0.4f, .predelay = 0.0f, .size = 40.0f, .diffusion = 60.0f, .damping = 3000.0f, .width = 60.0f, .mix = 15.0f, .highcut = 6000.0f },
+        { .name = "Big Drum Hall", .category = "Drums", .tags = "drums hall big", .algorithm = Hall,
+          .decay = 1.8f, .predelay = 12.0f, .size = 120.0f, .diffusion = 90.0f, .damping = 7000.0f, .width = 140.0f, .mix = 25.0f, .lowcut = 120.0f },
+        // ---- Ambient
+        { .name = "Dark Ambient", .category = "Ambient", .tags = "dark drone pad", .algorithm = Ambient,
+          .decay = 12.0f, .predelay = 0.0f, .size = 160.0f, .diffusion = 90.0f, .damping = 2500.0f, .width = 160.0f, .mix = 50.0f,
+          .moddepth = 60.0f, .feedback = 55.0f, .stereomod = 50.0f },
+        { .name = "Spatial Echoes", .category = "Ambient", .tags = "echo delay space", .algorithm = Ambient,
+          .decay = 4.0f, .predelay = 0.0f, .size = 120.0f, .diffusion = 35.0f, .damping = 7000.0f, .width = 150.0f, .mix = 40.0f,
+          .feedback = 65.0f, .stereomod = 60.0f },
+        { .name = "Morning Fog", .category = "Ambient", .tags = "soft pad wash", .algorithm = Ambient,
+          .decay = 7.0f, .predelay = 20.0f, .size = 140.0f, .diffusion = 95.0f, .damping = 5000.0f, .width = 140.0f, .mix = 45.0f,
+          .modrate = 0.3f, .moddepth = 45.0f, .feedback = 30.0f, .stereomod = 35.0f },
+        { .name = "Dial-Up Dreams", .category = "Ambient", .tags = "modem lofi pad internet", .algorithm = Ambient,
+          .decay = 6.0f, .predelay = 10.0f, .size = 110.0f, .diffusion = 70.0f, .damping = 3500.0f, .width = 130.0f, .mix = 45.0f,
+          .lowcut = 300.0f, .highcut = 5000.0f, .feedback = 50.0f, .stereomod = 70.0f, .modshape = 2 },
+        // ---- Shimmer
+        { .name = "Cloud Shimmer", .category = "Shimmer", .tags = "shimmer octave heaven pad", .algorithm = Shimmer,
+          .decay = 8.0f, .predelay = 40.0f, .size = 150.0f, .diffusion = 90.0f, .damping = 9000.0f, .width = 150.0f, .mix = 45.0f,
+          .feedback = 30.0f, .shimmer = 60.0f, .pitch = 12.0f },
+        { .name = "Fifth Heaven", .category = "Shimmer", .tags = "shimmer fifth interval", .algorithm = Shimmer,
+          .decay = 6.0f, .predelay = 30.0f, .size = 130.0f, .diffusion = 85.0f, .damping = 8000.0f, .width = 140.0f, .mix = 40.0f,
+          .feedback = 20.0f, .shimmer = 50.0f, .pitch = 7.0f },
+        { .name = "Sub Shimmer", .category = "Shimmer", .tags = "shimmer octave down dark", .algorithm = Shimmer,
+          .decay = 7.0f, .predelay = 20.0f, .size = 140.0f, .diffusion = 85.0f, .damping = 4000.0f, .width = 130.0f, .mix = 40.0f,
+          .feedback = 25.0f, .shimmer = 55.0f, .pitch = -12.0f },
+        { .name = "Double Octave Rise", .category = "Shimmer", .tags = "shimmer two octaves bright", .algorithm = Shimmer,
+          .decay = 10.0f, .predelay = 50.0f, .size = 170.0f, .diffusion = 92.0f, .damping = 11000.0f, .width = 160.0f, .mix = 45.0f,
+          .feedback = 55.0f, .shimmer = 70.0f, .pitch = 12.0f },
+        // ---- Infinite
+        { .name = "Infinite Galaxy", .category = "Infinite", .tags = "infinite space huge galaxy", .algorithm = Infinite,
+          .decay = 30.0f, .predelay = 60.0f, .size = 180.0f, .diffusion = 90.0f, .damping = 6000.0f, .width = 170.0f, .mix = 50.0f,
+          .moddepth = 60.0f, .stereomod = 60.0f },
+        { .name = "Endless Drone", .category = "Infinite", .tags = "drone infinite dark", .algorithm = Infinite,
+          .decay = 60.0f, .predelay = 0.0f, .size = 200.0f, .diffusion = 95.0f, .damping = 3000.0f, .width = 150.0f, .mix = 60.0f,
+          .modrate = 0.2f, .moddepth = 70.0f, .stereomod = 40.0f, .modshape = 2 },
+        { .name = "Frozen Horizon", .category = "Infinite", .tags = "pad infinite shimmer", .algorithm = Infinite,
+          .decay = 20.0f, .predelay = 30.0f, .size = 160.0f, .diffusion = 88.0f, .damping = 7000.0f, .width = 160.0f, .mix = 50.0f,
+          .feedback = 20.0f, .shimmer = 30.0f, .pitch = 12.0f, .stereomod = 50.0f, .shimmeron = true },
+        { .name = "Supermassive Void", .category = "Infinite", .tags = "massive void space", .algorithm = Infinite,
+          .decay = 45.0f, .predelay = 120.0f, .size = 200.0f, .diffusion = 70.0f, .damping = 4500.0f, .width = 200.0f, .mix = 55.0f,
+          .modrate = 0.15f, .moddepth = 80.0f, .stereomod = 80.0f },
+        // ---- Experimental
+        { .name = "Reverse Space", .category = "Experimental", .tags = "reverse swell", .algorithm = Experimental,
+          .decay = 4.0f, .predelay = 0.0f, .size = 120.0f, .diffusion = 60.0f, .damping = 8000.0f, .width = 140.0f, .mix = 45.0f,
+          .feedback = 30.0f, .stereomod = 30.0f, .reverse = true },
+        { .name = "Granular Cloud", .category = "Experimental", .tags = "granular grains texture", .algorithm = Experimental,
+          .decay = 5.0f, .predelay = 0.0f, .size = 150.0f, .diffusion = 90.0f, .damping = 9000.0f, .width = 160.0f, .mix = 45.0f,
+          .feedback = 45.0f, .pitch = 12.0f, .stereomod = 70.0f },
+        { .name = "404 Space Not Found", .category = "Experimental", .tags = "glitch broken weird internet", .algorithm = Experimental,
+          .decay = 3.0f, .predelay = 0.0f, .size = 80.0f, .diffusion = 100.0f, .damping = 12000.0f, .width = 180.0f, .mix = 50.0f,
+          .modrate = 3.5f, .moddepth = 90.0f, .feedback = 70.0f, .pitch = -12.0f, .stereomod = 100.0f, .modshape = 2 },
+        { .name = "Broken Download", .category = "Experimental", .tags = "glitch reverse lofi", .algorithm = Experimental,
+          .decay = 2.0f, .predelay = 0.0f, .size = 60.0f, .diffusion = 40.0f, .damping = 5000.0f, .width = 120.0f, .mix = 40.0f,
+          .lowcut = 250.0f, .highcut = 7000.0f, .feedback = 60.0f, .pitch = 7.0f, .stereomod = 50.0f },
+    };
+    return presets;
+}
+}
